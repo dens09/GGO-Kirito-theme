@@ -6,10 +6,10 @@
  * @source https://github.com/dens09/GGO-Kirito-theme
  */
 
-@import url('https://raw.githack.com/dens09/GGO-Kirito-theme/master/core.css');
+@import url('https://cdn.jsdelivr.net/gh/dens09/GGO-Kirito-theme@master/core.css');
 
 :root{
-     --background: url('https://raw.githack.com/dens09/GGO-Kirito-theme/master/632525.png');
+     --background: url('https://cdn.jsdelivr.net/gh/dens09/GGO-Kirito-theme@master/632525.png');
      --activetext-colour: white;
  
      --primary1-colour: red;
