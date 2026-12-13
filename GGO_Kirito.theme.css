@@ -1,7 +1,7 @@
 /**
  * @name GGO Kirito
  * @author VaporousCreeper
- * @version 1.5.1
+ * @version 1.5.0
  * @description A theme with Kirito and Deathgun fighting in GGO (Gun Gale Online)
  * @source https://github.com/dens09/GGO-Kirito-theme
  */
@@ -17,36 +17,33 @@
   --primary3-colour: rgba(100, 0, 0, 0.6);
   --primary4-colour: rgba(100, 0, 0, 0.4);
 
-  /* panels / sidebars — lighter so wallpaper shows */
-  --secondary1-colour: rgba(0, 0, 0, 0.25);
-  --secondary2-colour: rgba(0, 0, 0, 0.4);
-  /* chat / text areas — denser for readability */
-  --secondary3-colour: rgba(0, 0, 0, 0.55);
-  --secondary4-colour: rgba(0, 0, 0, 0.35);
-  --chat-tint: rgba(0, 0, 0, 0.5);
-  --sidebar-tint: rgba(0, 0, 0, 0.28);
+  --secondary1-colour: rgba(50, 50, 50, 0.3);
+  --secondary2-colour: rgba(100, 100, 100, 0.5);
+  --secondary3-colour: rgba(0, 0, 0, 0.6);
+  --secondary4-colour: rgba(0, 0, 0, 0.3);
 
+  /* Current Discord tokens — without these the wallpaper flashes then gets covered */
   --background-primary: transparent !important;
-  --background-secondary: var(--sidebar-tint) !important;
-  --background-secondary-alt: var(--sidebar-tint) !important;
-  --background-tertiary: var(--sidebar-tint) !important;
+  --background-secondary: var(--secondary4-colour) !important;
+  --background-secondary-alt: var(--secondary4-colour) !important;
+  --background-tertiary: var(--secondary3-colour) !important;
   --background-accent: transparent !important;
   --background-floating: var(--secondary3-colour) !important;
-  --background-mod-subtle: rgba(255, 255, 255, 0.04) !important;
-  --background-mod-normal: rgba(255, 255, 255, 0.06) !important;
-  --background-mod-strong: rgba(255, 255, 255, 0.1) !important;
+  --background-mod-subtle: transparent !important;
+  --background-mod-normal: transparent !important;
+  --background-mod-strong: var(--secondary4-colour) !important;
   --background-base-lowest: transparent !important;
   --background-base-lower: transparent !important;
   --background-base-low: transparent !important;
-  --background-surface-high: var(--sidebar-tint) !important;
+  --background-surface-high: var(--secondary4-colour) !important;
   --background-surface-higher: var(--secondary3-colour) !important;
   --background-surface-highest: var(--secondary3-colour) !important;
   --bg-overlay-color: transparent !important;
-  --bg-overlay-chat: var(--chat-tint) !important;
+  --bg-overlay-chat: transparent !important;
   --bg-overlay-app-frame: transparent !important;
   --custom-app-background: transparent !important;
   --custom-theme-background: transparent !important;
-  --chat-background-default: var(--chat-tint) !important;
+  --chat-background-default: transparent !important;
 }
 
 #app-mount {
@@ -55,83 +52,45 @@
   background-size: cover !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
-  background-color: #000 !important;
+  background-color: transparent !important;
 }
 
-/* Root Discord shells — fully clear so wallpaper shows */
+/* Strip opaque Discord shells that sit above the wallpaper */
 #app-mount [class*="bg_"],
+#app-mount [class*="app_"],
 #app-mount [class*="layers_"],
 #app-mount [class*="layer_"],
 #app-mount [class*="base_"],
-#app-mount > [class*="appAsidePanelWrapper_"],
-#app-mount [class*="appAsidePanelWrapper_"] > [class*="portrait_"],
-#app-mount [class*="content_"][class*="base_"] {
+#app-mount [class*="content_"],
+#app-mount [class*="chat_"],
+#app-mount [class*="container_"],
+#app-mount [class*="sidebar_"],
+#app-mount [class*="panels_"],
+#app-mount [class*="guilds_"],
+#app-mount [class*="scroller_"],
+#app-mount [class*="page_"],
+#app-mount [class*="wrapper_"][class*="guilds"],
+#app-mount [class*="chatContent_"],
+#app-mount [class*="messagesWrapper_"],
+#app-mount [class*="members_"],
+#app-mount [class*="member_"],
+#app-mount [class*="title_"],
+#app-mount [class*="subtitleContainer_"],
+#app-mount [class*="form_"],
+#app-mount [class*="channelTextArea_"],
+#app-mount [class*="scrollableContainer_"] {
   background: transparent !important;
   background-color: transparent !important;
 }
 
-/* Friends / DM list / channel sidebar — transparent tint */
 #app-mount [class*="sidebar_"],
-#app-mount [class*="sidebarList_"],
-#app-mount [class*="privateChannels_"],
-#app-mount [class*="privateChannels_"] > *,
-#app-mount [class*="privateChannels_"] [class*="scroller_"],
-#app-mount [class*="privateChannels_"] [class*="container_"],
-#app-mount nav[class*="privateChannels_"],
-#app-mount [class*="guilds_"],
-#app-mount [class*="guilds_"] [class*="scroller_"],
 #app-mount [class*="panels_"],
-#app-mount [class*="panel_"] {
-  background: transparent !important;
-  background-color: var(--sidebar-tint) !important;
-  backdrop-filter: blur(2px);
+#app-mount [class*="members_"],
+#app-mount [class*="member_"] {
+  background-color: var(--secondary4-colour) !important;
 }
 
-#app-mount [class*="privateChannels_"],
-#app-mount [class*="sidebar_"] {
-  background-color: var(--sidebar-tint) !important;
-}
-
-/* Chat column — denser so messages stay readable */
-#app-mount [class*="chat_"],
-#app-mount [class*="chatContent_"],
-#app-mount [class*="messagesWrapper_"],
-#app-mount [class*="messageContent_"],
-#app-mount main[class*="chatContent_"] {
-  background-color: var(--chat-tint) !important;
-}
-
-#app-mount [class*="messagesWrapper_"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--chat-tint);
-  z-index: 0;
-}
-
-#app-mount [class*="scrollerInner_"],
-#app-mount ol[class*="scrollerInner_"] {
-  position: relative;
-  z-index: 1;
-}
-
-/* Header + message input */
-#app-mount [class*="title_"][class*="container_"],
-#app-mount [class*="subtitleContainer_"],
-#app-mount section[class*="title_"],
-#app-mount [class*="searchBar_"] {
-  background-color: rgba(0, 0, 0, 0.45) !important;
-}
-
-#app-mount [class*="form_"],
 #app-mount [class*="channelTextArea_"],
 #app-mount [class*="scrollableContainer_"] {
-  background-color: rgba(0, 0, 0, 0.55) !important;
-}
-
-/* Members list if present */
-#app-mount [class*="members_"],
-#app-mount aside[class*="membersWrap_"] {
-  background-color: var(--sidebar-tint) !important;
+  background-color: var(--secondary3-colour) !important;
 }
