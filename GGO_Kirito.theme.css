@@ -1,29 +1,96 @@
 /**
  * @name GGO Kirito
  * @author VaporousCreeper
- * @version 1.4.X
+ * @version 1.5.0
  * @description A theme with Kirito and Deathgun fighting in GGO (Gun Gale Online)
  * @source https://github.com/dens09/GGO-Kirito-theme
  */
 
 @import url('https://raw.githubusercontent.com/dens09/GGO-Kirito-theme/master/core.css');
 
-:root{
-     --background: url('https://raw.githubusercontent.com/dens09/GGO-Kirito-theme/master/632525.png');
-     --activetext-colour: white;
- 
-     --primary1-colour: red;
-     --primary2-colour: rgba(255,0,0,0.5);
-     --primary3-colour: rgba(100,0,0,0.6);
-     --primary4-colour: rgba(100,0,0,0.4);
- 
-     --secondary1-colour: rgba(50,50,50,0.3);
-     --secondary2-colour: rgba(100,100,100,0.5);
-     --secondary3-colour: rgba(0,0,0,0.6);
-     --secondary4-colour: rgba(0,0,0,0.3);
+:root {
+  --background: url('https://raw.githubusercontent.com/dens09/GGO-Kirito-theme/master/632525.png');
+  --activetext-colour: white;
+
+  --primary1-colour: red;
+  --primary2-colour: rgba(255, 0, 0, 0.5);
+  --primary3-colour: rgba(100, 0, 0, 0.6);
+  --primary4-colour: rgba(100, 0, 0, 0.4);
+
+  --secondary1-colour: rgba(50, 50, 50, 0.3);
+  --secondary2-colour: rgba(100, 100, 100, 0.5);
+  --secondary3-colour: rgba(0, 0, 0, 0.6);
+  --secondary4-colour: rgba(0, 0, 0, 0.3);
+
+  /* Current Discord tokens — without these the wallpaper flashes then gets covered */
+  --background-primary: transparent !important;
+  --background-secondary: var(--secondary4-colour) !important;
+  --background-secondary-alt: var(--secondary4-colour) !important;
+  --background-tertiary: var(--secondary3-colour) !important;
+  --background-accent: transparent !important;
+  --background-floating: var(--secondary3-colour) !important;
+  --background-mod-subtle: transparent !important;
+  --background-mod-normal: transparent !important;
+  --background-mod-strong: var(--secondary4-colour) !important;
+  --background-base-lowest: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-low: transparent !important;
+  --background-surface-high: var(--secondary4-colour) !important;
+  --background-surface-higher: var(--secondary3-colour) !important;
+  --background-surface-highest: var(--secondary3-colour) !important;
+  --bg-overlay-color: transparent !important;
+  --bg-overlay-chat: transparent !important;
+  --bg-overlay-app-frame: transparent !important;
+  --custom-app-background: transparent !important;
+  --custom-theme-background: transparent !important;
+  --chat-background-default: transparent !important;
 }
 
-/*
-Original theme by VaporousCreeper#9514
-Background Img: hosted in this repo as 632525.png
-*/
+#app-mount {
+  background-image: var(--background) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-color: transparent !important;
+}
+
+/* Strip opaque Discord shells that sit above the wallpaper */
+#app-mount [class*="bg_"],
+#app-mount [class*="app_"],
+#app-mount [class*="layers_"],
+#app-mount [class*="layer_"],
+#app-mount [class*="base_"],
+#app-mount [class*="content_"],
+#app-mount [class*="chat_"],
+#app-mount [class*="container_"],
+#app-mount [class*="sidebar_"],
+#app-mount [class*="panels_"],
+#app-mount [class*="guilds_"],
+#app-mount [class*="scroller_"],
+#app-mount [class*="page_"],
+#app-mount [class*="wrapper_"][class*="guilds"],
+#app-mount [class*="chatContent_"],
+#app-mount [class*="messagesWrapper_"],
+#app-mount [class*="members_"],
+#app-mount [class*="member_"],
+#app-mount [class*="title_"],
+#app-mount [class*="subtitleContainer_"],
+#app-mount [class*="form_"],
+#app-mount [class*="channelTextArea_"],
+#app-mount [class*="scrollableContainer_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#app-mount [class*="sidebar_"],
+#app-mount [class*="panels_"],
+#app-mount [class*="members_"],
+#app-mount [class*="member_"] {
+  background-color: var(--secondary4-colour) !important;
+}
+
+#app-mount [class*="channelTextArea_"],
+#app-mount [class*="scrollableContainer_"] {
+  background-color: var(--secondary3-colour) !important;
+}
